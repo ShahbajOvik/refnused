@@ -4,7 +4,7 @@
  *
  *   OWNER_EMAIL=you@yourdomain.co.uk
  *   OWNER_NAME="Your Name"
- *   OWNER_PASSWORD='…'      (optional, at least 12 characters; quote it if it has # in it)
+ *   OWNER_PASSWORD='…'      (optional, at least 8 characters; quote it if it has # in it)
  *
  *   npm run db:seed:owner
  *

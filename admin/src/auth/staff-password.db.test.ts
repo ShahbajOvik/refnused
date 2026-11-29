@@ -77,8 +77,8 @@ describe("password hashing", () => {
   });
 
   it("enforces password length at the boundaries", () => {
-    expect(newPasswordSchema.safeParse("a".repeat(11)).success).toBe(false);
-    expect(newPasswordSchema.safeParse("a".repeat(12)).success).toBe(true);
+    expect(newPasswordSchema.safeParse("a".repeat(7)).success).toBe(false);
+    expect(newPasswordSchema.safeParse("a".repeat(8)).success).toBe(true);
     expect(newPasswordSchema.safeParse("a".repeat(128)).success).toBe(true);
     expect(newPasswordSchema.safeParse("a".repeat(129)).success).toBe(false);
   });

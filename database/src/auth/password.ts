@@ -14,7 +14,7 @@ const SALT_LENGTH = 16;
 /** scrypt needs 128 * N * r bytes (64 MiB here); Node's default limit is lower. */
 const MAX_MEMORY = 128 * 1024 * 1024;
 
-export const PASSWORD_MIN_LENGTH = 12;
+export const PASSWORD_MIN_LENGTH = 8;
 export const PASSWORD_MAX_LENGTH = 128;
 
 /** Rules for a new password. Spaces are allowed, so passphrases work. */
