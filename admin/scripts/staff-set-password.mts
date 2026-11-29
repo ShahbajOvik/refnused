@@ -99,6 +99,13 @@ if (fromEnv) {
   );
 } else {
   password = await readHidden(`New password (at least ${PASSWORD_MIN_LENGTH} characters): `);
+  if (password.length < PASSWORD_MIN_LENGTH) {
+    console.error(
+      `That was ${password.length} characters; use at least ${PASSWORD_MIN_LENGTH}. Nothing is shown as you type. Run the command again.`,
+    );
+    await close();
+    process.exit(1);
+  }
   if (process.stdin.isTTY) {
     const repeat = await readHidden("Repeat the password: ");
     if (password !== repeat) {
