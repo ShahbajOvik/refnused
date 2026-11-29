@@ -33,7 +33,8 @@
     "db:e2e-server": "npm run db:e2e-server -w @refnused/database",
     "db:dev-server": "npm run db:dev-server -w @refnused/database",
     "db:seed:owner": "npm run db:seed:owner -w admin",
-    "staff:list": "npm run staff:list -w admin"
+    "staff:list": "npm run staff:list -w admin",
+    "staff:set-email": "npm run staff:set-email -w admin --"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

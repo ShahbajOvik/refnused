@@ -140,3 +140,37 @@ export async function findStaffIdByEmail(db: AppDb, email: string) {
     .where(eq(staffUsers.email, email.trim().toLowerCase()));
   return staff?.id ?? null;
 }
+
+const emailSchema = z.string().trim().toLowerCase().pipe(z.email("Enter a valid email address"));
+
+/**
+ * Changes a staff account's email (for fixing a typo from the command line).
+ * Signs the account out everywhere and records the change in the audit log.
+ */
+export async function changeStaffEmail(
+  db: AppDb,
+  input: { from: string; to: string },
+  actor: { type: "staff" | "system"; id?: string } = { type: "system" },
+) {
+  const from = emailSchema.parse(input.from);
+  const to = emailSchema.parse(input.to);
+  const staffId = await findStaffIdByEmail(db, from);
+  if (!staffId) throw new StaffAdminError(`No staff account has the email ${from}`);
+  if (from === to) return staffId;
+  if (await findStaffIdByEmail(db, to))
+    throw new StaffAdminError(`A staff account with the email ${to} already exists`);
+
+  await db.transaction(async (tx) => {
+    await tx.update(staffUsers).set({ email: to }).where(eq(staffUsers.id, staffId));
+    await deleteAllStaffSessions(tx, staffId);
+    await recordAudit(tx, {
+      actorType: actor.type,
+      actorId: actor.id ?? null,
+      action: "staff.change_email",
+      entityType: "staff_user",
+      entityId: staffId,
+      changes: { before: { email: from }, after: { email: to } },
+    });
+  });
+  return staffId;
+}
