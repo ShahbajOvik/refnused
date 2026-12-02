@@ -1,0 +1,7 @@
+2026-12-02T09:22:07.367774Z 0 [System] [MY-010116] [Server] /var/folders/dt/yy96nkdn01g9k0d1hnpkppcc0000gn/T/mysqlmsn/binaries/8.0.46/mysql/bin/mysqld (mysqld 8.0.46) starting as process 95154
+2026-12-02T09:22:07.391495Z 0 [Warning] [MY-010159] [Server] Setting lower_case_table_names=2 because file system for /Users/mdshahbajkhanavik/Desktop/refnused/.mysql-dev/data/ is case insensitive
+2026-12-02T09:22:07.398170Z 0 [Warning] [MY-010075] [Server] No existing UUID has been found, so we assume that this is the first time that this server has been started. Generating a new UUID: d83e8212-ee31-11f1-8776-031560a30f64.
+2026-12-02T09:22:07.406999Z 1 [ERROR] [MY-011011] [Server] Failed to find valid data directory.
+2026-12-02T09:22:07.407651Z 0 [ERROR] [MY-010020] [Server] Data Dictionary initialization failed.
+2026-12-02T09:22:07.407714Z 0 [ERROR] [MY-010119] [Server] Aborting
+2026-12-02T09:22:07.409225Z 0 [System] [MY-010910] [Server] /var/folders/dt/yy96nkdn01g9k0d1hnpkppcc0000gn/T/mysqlmsn/binaries/8.0.46/mysql/bin/mysqld: Shutdown complete (mysqld 8.0.46)  MySQL Community Server - GPL.
