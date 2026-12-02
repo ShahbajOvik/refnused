@@ -53,6 +53,8 @@ export function ProductCard({
           fill
           sizes={sizes}
           preload={priority}
+          loading={priority ? "eager" : undefined}
+          fetchPriority={priority ? "high" : undefined}
           className="object-contain p-4 transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
         <GradeBadge grade={p.grade} className="absolute top-3 left-3" />
