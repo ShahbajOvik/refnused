@@ -5,7 +5,7 @@ import { GRADES, type Grade } from "../grades";
 /*
  * Shop filters live in the URL so a filtered page can be shared:
  *
- *   /shop?brand=apple,samsung&grade=A&storage=128&min=200&max=500&battery=90&sort=price-asc&page=2
+ *   /shop?q=iphone+13&brand=apple,samsung&grade=A&storage=128&min=200&max=500&battery=90&sort=price-asc&page=2
  *
  * Parsing is forgiving (unknown or malformed values are dropped, never an
  * error page), and serialising is canonical (sorted, defaults left out), so
@@ -33,6 +33,8 @@ const MAX_PAGE = 500;
 const MAX_POUNDS = 100_000;
 
 export type ShopFilters = {
+  /** Free-text search from the header search bar, trimmed and single-spaced. */
+  q?: string;
   categories: string[];
   brands: string[];
   models: string[];
@@ -67,6 +69,7 @@ export type ListFacet =
 
 /** URL parameter for each filter. */
 export const PARAM = {
+  q: "q",
   categories: "category",
   brands: "brand",
   models: "model",
@@ -89,6 +92,8 @@ const slugSchema = z
   .max(80);
 const gradeSchema = z.enum(GRADES);
 const storageSchema = z.coerce.number().int().positive().max(4096);
+/** Longest search text kept; anything longer is cut, not rejected. */
+export const MAX_QUERY_LENGTH = 80;
 const poundsSchema = z.coerce.number().int().min(0).max(MAX_POUNDS);
 
 /** All values of a parameter, accepting both `a=x&a=y` (plain forms) and `a=x,y`. */
@@ -99,6 +104,12 @@ function valuesOf(raw: RawSearchParams | URLSearchParams, key: string): string[]
     .flatMap((v) => v.split(","))
     .map((v) => v.trim())
     .filter(Boolean);
+}
+
+/** First raw value of a parameter, commas kept (for free text). */
+function firstRaw(raw: RawSearchParams | URLSearchParams, key: string): string | undefined {
+  const value = raw instanceof URLSearchParams ? raw.get(key) : raw[key];
+  return (Array.isArray(value) ? value[0] : value) ?? undefined;
 }
 
 function firstOf(raw: RawSearchParams | URLSearchParams, key: string): string | undefined {
@@ -135,7 +146,15 @@ export function parseShopFilters(raw: RawSearchParams | URLSearchParams): ShopFi
   const page =
     parseOptional(firstOf(raw, PARAM.page), z.coerce.number().int().min(1).max(MAX_PAGE)) ?? 1;
 
+  const q = (firstRaw(raw, PARAM.q) ?? "")
+    .replace(/[\u0000-\u001f\u007f]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, MAX_QUERY_LENGTH)
+    .trim();
+
   return {
+    q: q || undefined,
     categories: parseList(valuesOf(raw, PARAM.categories), slugSchema),
     brands: parseList(valuesOf(raw, PARAM.brands), slugSchema),
     models: parseList(valuesOf(raw, PARAM.models), slugSchema),
@@ -162,6 +181,9 @@ export function serializeShopFilters(filters: ShopFilters, options: { omit?: str
   };
   const list = (values: (string | number)[]) => (values.length ? values.join(",") : undefined);
 
+  if (filters.q && !options.omit?.includes(PARAM.q)) {
+    parts.push(`${PARAM.q}=${encodeURIComponent(filters.q).replace(/%20/g, "+")}`);
+  }
   add(PARAM.categories, list(filters.categories));
   add(PARAM.brands, list(filters.brands));
   add(PARAM.models, list(filters.models));
@@ -202,6 +224,7 @@ export function withoutValue<F extends ListFacet>(
 /** True when anything other than sort and page is set. */
 export function hasActiveFilters(filters: ShopFilters) {
   return (
+    filters.q !== undefined ||
     filters.categories.length +
       filters.brands.length +
       filters.models.length +

@@ -116,6 +116,31 @@ describe("serializeShopFilters", () => {
   });
 });
 
+describe("search text (q)", () => {
+  it("trims, collapses spaces and keeps commas", () => {
+    expect(parseShopFilters({ q: "  iPhone   13,\tblue " }).q).toBe("iPhone 13, blue");
+    expect(parseShopFilters({ q: ["pixel", "ignored"] }).q).toBe("pixel");
+  });
+
+  it("drops empty text and cuts very long text", () => {
+    expect(parseShopFilters({ q: "   " }).q).toBeUndefined();
+    expect(parseShopFilters({ q: "a".repeat(500) }).q).toHaveLength(80);
+  });
+
+  it("round-trips through the URL, first in the query", () => {
+    const filters = parseShopFilters({ q: "galaxy s23 & 50%", brand: "samsung" });
+    const query = serializeShopFilters(filters);
+    expect(query).toBe("q=galaxy+s23+%26+50%25&brand=samsung");
+    expect(parseShopFilters(new URLSearchParams(query))).toEqual(filters);
+  });
+
+  it("counts as a filter: not indexed, removable", () => {
+    const filters = { ...EMPTY_FILTERS, q: "iphone", page: 2 };
+    expect(isIndexableListing(filters)).toBe(false);
+    expect(withFilters(filters, { q: undefined })).toMatchObject({ q: undefined, page: 1 });
+  });
+});
+
 describe("isIndexableListing", () => {
   it("indexes only the plain first page", () => {
     expect(isIndexableListing(EMPTY_FILTERS)).toBe(true);

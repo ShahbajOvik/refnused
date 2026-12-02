@@ -141,6 +141,25 @@ function fromProducts<T extends SelectedFields>(
     .$dynamic() as unknown as ProductQuery<SelectResultFields<T>>;
 }
 
+/** Text a search word is matched against: brand, model, category, colour and storage. */
+const searchableText = sql`lower(concat_ws(' ', ${brands.name}, ${deviceModels.name}, ${categories.name}, ${modelVariants.colour}, ${modelVariants.configuration}, concat(${modelVariants.storageGb}, 'gb')))`;
+
+/**
+ * Every word must appear somewhere (so "iphone 13 blue" narrows down).
+ * LIKE wildcards in the words are escaped, so they match literally.
+ */
+function searchConditions(q: string): SQL[] {
+  return q
+    .toLowerCase()
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 8)
+    .map((word) => {
+      const escaped = word.replace(/[\\%_]/g, (c) => `\\${c}`);
+      return sql`${searchableText} like ${`%${escaped}%`}`;
+    });
+}
+
 type FacetKey = ListFacet | "price" | "battery";
 
 /** Where conditions for the filters, optionally leaving one facet out (for its counts). */
@@ -149,6 +168,7 @@ function filterConditions(filters: ShopFilters, except?: FacetKey): SQL[] {
   const add = (key: FacetKey, condition: SQL | undefined) => {
     if (key !== except && condition) conditions.push(condition);
   };
+  if (filters.q) conditions.push(...searchConditions(filters.q));
   if (filters.categories.length) add("categories", inArray(categories.slug, filters.categories));
   if (filters.brands.length) add("brands", inArray(brands.slug, filters.brands));
   if (filters.models.length) add("models", inArray(deviceModels.slug, filters.models));

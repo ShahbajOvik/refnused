@@ -90,6 +90,24 @@ describe("searchProducts", () => {
     expect(result.items.map((p) => p.colour)).toEqual(["(PRODUCT)RED"]);
   });
 
+  it("searches text: every word must match brand, model, colour or storage", async () => {
+    const all = await searchProducts(db, filters({ q: "iPhone" }), 100);
+    expect(all.total).toBe(LISTED.filter((p) => p.model.startsWith("iphone")).length);
+
+    const narrow = await searchProducts(db, filters({ q: "apple 128gb black" }), 100);
+    expect(narrow.total).toBe(
+      LISTED.filter(
+        (p) => p.model.startsWith("iphone") && p.storageGb === 128 && p.colour === "Black",
+      ).length,
+    );
+    expect(narrow.items.every((p) => p.storageGb === 128 && p.colour === "Black")).toBe(true);
+  });
+
+  it("treats LIKE wildcards in search text literally", async () => {
+    expect((await searchProducts(db, filters({ q: "%" }))).total).toBe(0);
+    expect((await searchProducts(db, filters({ q: "_" }))).total).toBe(0);
+  });
+
   it("filters by model", async () => {
     const result = await searchProducts(db, filters({ model: "iphone-15" }));
     expect(result.total).toBe(LISTED.filter((p) => p.model === "iphone-15").length);

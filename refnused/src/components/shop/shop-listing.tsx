@@ -91,6 +91,7 @@ export function ShopListing({
       omit={scope ? [scope.param] : undefined}
       className="group/filters mt-6 grid gap-8 lg:grid-cols-[16rem_1fr]"
     >
+      {filters.q ? <input type="hidden" name="q" value={filters.q} /> : null}
       <FilterPanel filters={filters} facets={facets} scope={scope} noun={noun} />
 
       <div className="min-w-0">
@@ -442,6 +443,12 @@ function ActiveFilters({ filters, facets, scope }: Omit<ScopedProps, "noun">) {
     return (Array.isArray(list) && list.find((o) => o.value === value)?.label) || value;
   };
   const chips: { label: string; href: string }[] = [];
+  if (filters.q) {
+    chips.push({
+      label: `“${filters.q}”`,
+      href: hrefFor(withFilters(filters, { q: undefined }), scope),
+    });
+  }
   const addList = <F extends ListFacet>(facet: F, describe: (v: string) => string) => {
     for (const value of filters[facet]) {
       chips.push({
@@ -526,7 +533,9 @@ function Results({
         <p className="font-medium">
           {pastEnd
             ? `There are no ${noun.many} on this page.`
-            : `No ${noun.many} match those filters.`}
+            : filters.q
+              ? `No ${noun.many} match “${filters.q}”.`
+              : `No ${noun.many} match those filters.`}
         </p>
         <p className="mt-2 text-sm text-muted-foreground">
           <Link
@@ -700,6 +709,7 @@ export function describeFilters(
 ): string {
   const noun = names.noun ?? "phones";
   const parts: string[] = [];
+  if (filters.q) parts.push(`“${filters.q}”`);
   if (names.models?.length === 1) parts.push(`Refurbished ${names.models[0]}`);
   else if (names.brand) parts.push(`Refurbished ${names.brand} ${noun}`);
   else parts.push(`Refurbished ${noun}`);
