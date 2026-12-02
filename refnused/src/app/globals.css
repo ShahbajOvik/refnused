@@ -76,7 +76,15 @@
   --spacing-gutter: 1rem; /* page side gutter on mobile (16px) */
   --spacing-gutter-lg: 2rem; /* page side gutter on desktop (32px) */
   --spacing-section: 4rem; /* vertical rhythm between page sections */
-  --spacing-header: 4rem; /* sticky header height */
+  /* Sticky header height: logo row 4rem + search row 3.5rem + nav row 3rem on
+     small screens; logo-and-search row 5rem + nav row 3rem from md up. */
+  --spacing-header: 10.5rem;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --spacing-header: 8rem;
+  }
 }
 
 :root {
