@@ -48,7 +48,7 @@ export async function generateMetadata({
       (filters.page > 1 ? ` · page ${filters.page}` : "");
   const description =
     category.description ??
-    `Refurbished ${name}, tested and graded with a warranty. Free UK delivery or click and collect in North and South Shields.`;
+    `Refurbished ${name}, tested and graded with a warranty. Free UK delivery or click and collect in North Shields.`;
   return pageMetadata({
     title,
     description,

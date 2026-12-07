@@ -41,7 +41,7 @@ export async function generateMetadata({
       ? `Refurbished ${brand.name} ${noun}`
       : describeFilters(filters, { brand: brand.name, noun }) +
         (filters.page > 1 ? ` · page ${filters.page}` : ""),
-    description: `Refurbished ${brand.name} ${noun}, tested and graded with a warranty. Free UK delivery or click and collect in North and South Shields.`,
+    description: `Refurbished ${brand.name} ${noun}, tested and graded with a warranty. Free UK delivery or click and collect in North Shields.`,
     path: query ? `/shop/${brand.slug}?${query}` : `/shop/${brand.slug}`,
     noindex: !indexable,
   });

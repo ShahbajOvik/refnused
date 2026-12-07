@@ -116,7 +116,7 @@ export function modelValueDescription(
   maxPricePence: number | null,
 ): string {
   const upTo = maxPricePence ? ` We pay up to ${formatPrice(maxPricePence, { whole: true })}.` : "";
-  return `Today’s trade-in prices for the ${m.brandName} ${m.name} by storage and condition.${upTo} Free postage or drop off in North Shields or South Shields.`;
+  return `Today’s trade-in prices for the ${m.brandName} ${m.name} by storage and condition.${upTo} Free postage or drop off in North Shields.`;
 }
 
 export function modelValueGuide(

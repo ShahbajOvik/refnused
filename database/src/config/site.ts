@@ -17,6 +17,11 @@ export type Store = {
   phone: string;
   /** Human-readable UK format. */
   phoneDisplay: string;
+  /**
+   * false hides the store from the fallback list shown when the database is
+   * down. The live switch is "Active" in /admin/stores (stores.is_active).
+   */
+  isActive?: boolean;
 };
 
 export type NavItem = {
@@ -29,7 +34,7 @@ export const siteConfig = {
   name: "RefurbednUsed",
   tagline: "Sell your phone for cash. Buy refurbished with confidence.",
   description:
-    "Get an instant quote for your used phone, or buy a graded refurbished phone with warranty. Visit our stores in North and South Shields.",
+    "Get an instant quote for your used phone, or buy a graded refurbished phone with warranty. Visit our store in North Shields.",
   locale: "en-GB",
   currency: "GBP",
 } as const;
@@ -60,6 +65,8 @@ export const stores: Store[] = [
     address: { street: "2 King St", town: "South Shields", postcode: "NE33 1HT" },
     phone: "+441914472311",
     phoneDisplay: "0191 447 2311",
+    // Closed to the public for now (switch back on in /admin/stores).
+    isActive: false,
   },
   {
     slug: "fairtech-north-shields",
@@ -67,6 +74,8 @@ export const stores: Store[] = [
     address: { street: "20B Saville Street (West)", town: "North Shields", postcode: "NE29 6QR" },
     phone: "+441914358411",
     phoneDisplay: "0191 435 8411",
+    // Closed to the public for now (switch back on in /admin/stores).
+    isActive: false,
   },
 ];
 
@@ -98,6 +107,14 @@ export const storeSeedDetails: Record<
 
 /** Where posted trade-ins are sent. */
 export const RECEIVING_STORE_SLUG = "metrotech-north-shields";
+
+/** The company behind the site, shown in the footer. */
+export const companyInfo = {
+  legalName: "Pro-Tech Accessories Ltd.",
+  tradingName: "refurbnused",
+  registeredIn: "England and Wales",
+  companyNumber: "10502802",
+} as const;
 
 export const legalNav: NavItem[] = [
   { label: "Terms and conditions", href: "/terms" },

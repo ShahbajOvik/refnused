@@ -10,7 +10,7 @@ export const contentType = "image/png";
 
 export default async function Image() {
   return ogCard({
-    eyebrow: "North Shields · South Shields · Online",
+    eyebrow: "North Shields · Online",
     title: "Sell your phone for cash. Buy refurbished with confidence.",
     subtitle: "Instant trade-in quotes, graded phones with a warranty.",
     pills: ["Free postage", "Price locked", "12-month warranty"],

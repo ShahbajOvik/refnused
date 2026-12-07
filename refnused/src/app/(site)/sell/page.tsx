@@ -16,7 +16,7 @@ import { cachedSellBrands } from "@/lib/sell/queries";
 export const metadata = pageMetadata({
   title: "Sell your phone for cash",
   description:
-    "Get an instant quote for your Apple, Samsung or Google phone. Free postage, or drop it off in North Shields or South Shields.",
+    "Get an instant quote for your Apple, Samsung or Google phone. Free postage, or drop it off in North Shields.",
   path: "/sell",
 });
 

@@ -45,7 +45,7 @@ export const faqs = [
   {
     question: "How do I send my phone?",
     answer:
-      "Choose free post, a courier collection, or drop it in at our North Shields or South Shields store. We’ll give you instructions when you accept your quote.",
+      "Choose free post, a courier collection, or drop it in at our North Shields store. We’ll give you instructions when you accept your quote.",
   },
   {
     question: "What if my phone’s condition is different from what I said?",

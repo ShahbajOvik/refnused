@@ -69,7 +69,7 @@ export default function manifest(): MetadataRoute.Manifest {
       {
         name: "Find a store",
         short_name: "Stores",
-        description: "Our stores in North and South Shields",
+        description: "Our store in North Shields",
         url: "/stores",
         icons: [{ src: "/icons/shortcut-stores.png", sizes: "96x96", type: "image/png" }],
       },

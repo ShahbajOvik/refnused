@@ -27,7 +27,7 @@ export function homeMetadata(): Metadata {
     title: `${siteConfig.name}: sell your phone or buy refurbished`,
     absoluteTitle: true,
     description:
-      "Get an instant quote for your used phone, or buy a graded refurbished phone with a warranty. Online, or in store in North Shields and South Shields.",
+      "Get an instant quote for your used phone, or buy a graded refurbished phone with a warranty. Online, or in store in North Shields.",
     path: "/",
   });
 }
@@ -35,7 +35,7 @@ export function homeMetadata(): Metadata {
 export function sellBrandMetadata(brand: { slug: string; name: string }): Metadata {
   return pageMetadata({
     title: `Sell your ${brand.name} phone`,
-    description: `Instant trade-in quotes for ${brand.name} phones. Free postage or drop off in store in North Shields or South Shields.`,
+    description: `Instant trade-in quotes for ${brand.name} phones. Free postage or drop off in store in North Shields.`,
     path: `/sell/${brand.slug}`,
   });
 }
@@ -87,8 +87,8 @@ export function productMetadata(p: ProductMetadataInput): Metadata {
 
 export function storesIndexMetadata(): Metadata {
   return pageMetadata({
-    title: "Our stores in North Shields and South Shields",
-    description: `Visit ${siteConfig.name} in North Shields or South Shields: sell your phone over the counter, collect an order or see refurbished phones in person. Opening hours, parking and Metro.`,
+    title: "Our store in North Shields",
+    description: `Visit ${siteConfig.name} in North Shields: sell your phone over the counter, collect an order or see refurbished phones in person. Opening hours, parking and Metro.`,
     path: "/stores",
   });
 }

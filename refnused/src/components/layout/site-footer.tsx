@@ -6,6 +6,7 @@ import { Logo } from "@/components/layout/logo";
 import { StoreAddress } from "@/components/stores/store-actions";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import {
+  companyInfo,
   footerExtraNav,
   legalNav,
   mainNav,
@@ -107,10 +108,16 @@ export async function SiteFooter() {
       </div>
 
       <div className="border-t">
-        <div className="page-container flex flex-col items-start justify-between gap-2 py-4 text-muted-foreground sm:flex-row sm:items-center">
-          <p>
-            © {year} {siteConfig.name}. All prices in GBP.
-          </p>
+        <div className="page-container flex flex-col items-start justify-between gap-4 py-4 text-muted-foreground sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-1">
+            <p>
+              © {year} {companyInfo.legalName} All rights reserved. All prices in GBP.
+            </p>
+            <p>
+              {companyInfo.tradingName} is a trading name of {companyInfo.legalName} Registered in{" "}
+              {companyInfo.registeredIn}, company no. {companyInfo.companyNumber}.
+            </p>
+          </div>
           <ThemeToggle />
         </div>
       </div>

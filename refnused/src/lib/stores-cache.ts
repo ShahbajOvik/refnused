@@ -25,16 +25,18 @@ export async function loadPublicStores(): Promise<PublicStore[]> {
   } catch (error) {
     console.error("[stores] load failed", error);
   }
-  return configStores.map((s) => ({
-    ...s,
-    email: null,
-    openingHours: null,
-    latitude: null,
-    longitude: null,
-    parkingInfo: null,
-    nearestMetro: null,
-    photos: [],
-  }));
+  return configStores
+    .filter((s) => s.isActive !== false)
+    .map((s) => ({
+      ...s,
+      email: null,
+      openingHours: null,
+      latitude: null,
+      longitude: null,
+      parkingInfo: null,
+      nearestMetro: null,
+      photos: [],
+    }));
 }
 
 export async function loadPublicStore(slug: string): Promise<PublicStore | null> {

@@ -40,7 +40,7 @@ export function Hero() {
       <div className="sticky top-(--spacing-header) flex h-[calc(100svh-var(--spacing-header))] min-h-[34rem] flex-col overflow-hidden bg-[radial-gradient(ellipse_at_50%_55%,color-mix(in_oklch,var(--primary)_14%,transparent),transparent_65%)] motion-reduce:static motion-reduce:h-auto motion-reduce:min-h-0">
         <div data-hero-intro className="page-container pt-8 text-center sm:pt-12">
           <p className="text-sm font-medium text-primary">
-            Online, or in store in North and South Shields
+            Online, or in store in North Shields
           </p>
           <h1
             id="hero-heading"

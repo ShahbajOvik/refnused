@@ -47,8 +47,8 @@ export async function generateMetadata({ searchParams }: PageProps<"/shop">): Pr
     title,
     description:
       categories.length > 1
-        ? "Tested and graded refurbished tech with a warranty. Free UK delivery or click and collect in North and South Shields."
-        : "Tested, graded and data-wiped refurbished iPhone, Samsung Galaxy and Google Pixel phones with a 12-month warranty. Free UK delivery or click and collect in North and South Shields.",
+        ? "Tested and graded refurbished tech with a warranty. Free UK delivery or click and collect in North Shields."
+        : "Tested, graded and data-wiped refurbished iPhone, Samsung Galaxy and Google Pixel phones with a 12-month warranty. Free UK delivery or click and collect in North Shields.",
     path: query ? `/shop?${query}` : "/shop",
     // Filtered combinations are useful to share but not to index.
     noindex: !isIndexableListing(filters),
