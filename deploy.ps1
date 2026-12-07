@@ -2,7 +2,10 @@
 # Run from PowerShell in the project folder:
 #   cd C:\Users\Administrator\code\refnused
 #   .\deploy.ps1
-# Stops at the first failing step, so a broken build never replaces the running site.
+# or from the MSYS2/Git Bash shell:
+#   cd /c/Users/Administrator/code/refnused && powershell -ExecutionPolicy Bypass -File deploy.ps1
+# Windows locks files a running app uses, so the apps are stopped while packages
+# install and the site builds (a few minutes offline). Stops at the first failing step.
 
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
@@ -22,13 +25,18 @@ if (-not (Test-Path ".env.local")) {
 }
 
 Step "Get the latest code" { git pull --ff-only }
+
+$known = @(pm2 jlist | ConvertFrom-Json | Where-Object { $_.name -in @("website", "admin") })
+if ($known.Count -gt 0) {
+  Step "Stop the apps (Windows locks files they use)" { pm2 stop website admin }
+}
+
 Step "Install packages" { npm ci }
 Step "Update the database" { npm run db:migrate }
 Step "Build the website and admin" { npm run build }
 
-$running = pm2 jlist | ConvertFrom-Json
-if ($running | Where-Object { $_.name -in @("website", "admin") }) {
-  Step "Restart the apps" { pm2 reload ecosystem.config.cjs --update-env }
+if ($known.Count -gt 0) {
+  Step "Start the apps" { pm2 restart ecosystem.config.cjs --update-env }
 } else {
   Step "Start the apps" { pm2 start ecosystem.config.cjs }
 }
