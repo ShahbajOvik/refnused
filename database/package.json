@@ -44,12 +44,12 @@
     "@types/web-push": "^3.6.4",
     "drizzle-kit": "^0.31.11",
     "eslint": "^9",
-    "eslint-config-next": "16.4.6",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint-config-next": "16.5.0",
+    "eslint-config-prettier": "^10.1.9",
     "mysql-memory-server": "1.18.0",
     "tsx": "^4.23.15",
     "typescript": "^5",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=22"

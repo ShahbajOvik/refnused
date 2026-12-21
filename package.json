@@ -37,9 +37,9 @@
     "staff:set-email": "npm run staff:set-email -w admin --"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
-    "@playwright/test": "^1.65.1",
-    "prettier": "^3.10.1",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1"
   },
   "engines": {
